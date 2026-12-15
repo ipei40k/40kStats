@@ -1,0 +1,135 @@
+.output {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.chart {
+    padding: 5px;
+    margin: 5px;
+    border: 1px solid black;
+    border-radius: 5px;
+}
+
+.endnote {
+    clear: both;
+    font-size: 75%;
+    padding-top: 5em;
+    color: grey;
+}
+
+.description {
+    color: grey;
+    font-style: italic;
+}
+
+.attacker {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.defender {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.modifiers {
+    padding: 5px;
+    margin: 5px;
+    border: 1px solid black;
+    border-radius: 5px;
+}
+
+.input {
+    margin: 5px;
+    padding-left: 5px;
+    border-left: 4px solid blue;
+}
+
+input.stat {
+    width: 5em;
+}
+
+.combo-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 5px;
+    margin: 5px 0;
+    background: #f0f0f0;
+    border-radius: 5px;
+}
+
+.combo-picker label {
+    display: flex;
+    flex-direction: column;
+    font-size: 90%;
+}
+
+.combo-picker select {
+    max-width: 55vw;
+    margin-top: 2px;
+}
+
+.faction-loader {
+    padding: 8px;
+    margin: 5px 0;
+    background: #eef4ff;
+    border-radius: 5px;
+}
+
+.file-btn {
+    display: inline-block;
+    padding: 8px 14px;
+    background: #2563eb;
+    color: white;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.file-btn.secondary {
+    background: #64748b;
+    margin-left: 6px;
+}
+
+.loader-steps {
+    margin: 0 0 8px 0;
+}
+
+.file-btn input[type="file"] {
+    display: none;
+}
+
+#faction_status {
+    margin: 6px 0 0 0;
+}
+
+body {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0 8px;
+    font-family: -apple-system, sans-serif;
+}
+
+table {
+    width: 100%;
+}
+
+table th, table td {
+    padding: 2px 4px;
+}
+
+@media (max-width: 480px) {
+    .combo-picker select {
+        max-width: 100%;
+    }
+    table, tr, td, th {
+        display: block;
+        width: auto;
+    }
+    input.stat {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+

@@ -1,0 +1,213 @@
+<!DOCTYPE HTML>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+        <title>40K (11th Ed) Stats</title>
+        <link href="stats.css" rel="stylesheet" type="text/css">
+        <script type="text/javascript" src="chart.umd.js"></script>
+        <script type="text/javascript" src="stats.js"></script>
+        <script type="text/javascript" src="combos.js"></script>
+    </head>
+    <body onload="init_40k(); init_combos();">
+        <h1>40K (11th Ed) Stats</h1>
+
+        <div class="faction-loader">
+            <p class="loader-steps">
+                1. <a href="https://github.com/ipei40k/warorgan-ironbuilt/releases/latest/download/WarOrgan-40k-11th-IRONBUILT.zip">Descarga el ZIP de facciones (IRONBUILT)</a><br>
+                2. Cárgalo aquí, sin descomprimir:
+            </p>
+            <label class="file-btn">
+                Cargar ZIP o .json
+                <input type="file" id="faction_file_input" accept=".zip,.json,application/zip,application/json" multiple>
+            </label>
+            <label class="file-btn secondary">
+                Cargar carpeta
+                <input type="file" id="faction_folder_input" multiple webkitdirectory directory>
+            </label>
+            <p id="faction_status" class="description">Cargando...</p>
+        </div>
+
+        <div id="attack" class="input">
+            <h2>Atacante Perfil</h2>
+            <div class="combo-picker">
+                <label>Facción:
+                    <select id="atk_faction"></select>
+                </label>
+                <label>Unidad:
+                    <select id="atk_unit"></select>
+                </label>
+                <label>Arma:
+                    <select id="atk_weapon"></select>
+                </label>
+            </div>
+            <table>
+                <tr>
+                    <th>Models</th>
+                    <th>Attacks</th>
+                    <th>BS/WS</th>
+                    <th>Strength</th>
+                    <th>AP</th>
+                    <th>Damage</th>
+                </tr>
+                <tr>
+                    <td><input type="text" class="stat" id="models" value="1"></td>
+                    <td><input type="text" class="stat" id="attacks"></td>
+                    <td><input type="text" class="stat" id="bs"></td>
+                    <td><input type="text" class="stat" id="s"></td>
+                    <td><input type="text" class="stat" id="ap"></td>
+                    <td><input type="text" class="stat" id="d" value="1"></td>
+                </tr>
+            </table>
+            <div class="attacker">
+                <div class="modifiers">
+                    <p><label>Hit Modifier: <input type="text" id="hit_mod"></label>
+                    <span class="description">Ex: 1, -2</span>
+                    </p>
+                    <p>
+                    <label><input type="checkbox" id="cover" value="1">Cover</label>
+                    <span class="description">+1 a la característica de impacto (BS/WS)</span>
+                    </p>
+                    <p>
+                    <label><input type="checkbox" id="hit_leth" value="1">Lethal Hits</label>
+                    </p>
+                    <p><label>Sustained Hits: <input type="text" id="hit_sus"></label>
+                    <span class="description">Ex: 1, 2</span>
+                    </p>
+                    <p><label>Critical Hit: <input type="text" id="hit_crit"></label>
+                    <span class="description">Ex: 2, 4</span>
+                    </p>
+                    <p>
+                    Critical hit rolls:
+                    <select id="hit_of_6">
+                        <option value="">Have no other abilities</option>
+                        <option value="+mortal">Deal 1 mortal wound in addition to regular damage</option>
+                        <option value="mortal">Deal their damage as mortal wounds</option>
+                    </select>
+                    </p>
+                    <p>
+                    Reroll:
+                    <select id="hit_reroll">
+                        <option value="">No hit rolls</option>
+                        <option value="1">Hit rolls of 1</option>
+                        <option value="fail">Failed hit rolls</option>
+                        <option value="noncrit">Non-critical hit rolls</option>
+                    </select>
+                    </p>
+                </div>
+                <div class="modifiers">
+                    <p><label>Wound Modifier: <input type="text" id="wound_mod"></label>
+                    <span class="description">Ex: 1, -2</span>
+                    </p>
+                    <p>
+                    <label><input type="checkbox" id="wound_dev" value="1">Devastating Wounds</label>
+                    </p>
+                    <p><label>Critical Wound (Anti-X): <input type="text" id="wound_crit"></label>
+                    <span class="description">Ex: 2, 4</span>
+                    </p>
+                    <p>
+                    Critical wound rolls:
+                    <select id="wound_of_6">
+                        <option value="">Have no other abilities</option>
+                        <option value="+mortal">Deal 1 mortal wound in addition to regular damage</option>
+                    </select>
+                    </p>
+                    <p>
+                    Reroll:
+                    <select id="wound_reroll">
+                        <option value="">No wound rolls</option>
+                        <option value="1">Wound rolls of 1</option>
+                        <option value="fail">Failed wound rolls</option>
+                        <option value="noncrit">Non-critical wound rolls</option>
+                    </select>
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div id="defense" class="input">
+            <h2>Defensor Perfil</h2>
+            <div class="combo-picker">
+                <label>Facción:
+                    <select id="def_faction"></select>
+                </label>
+                <label>Unidad:
+                    <select id="def_unit"></select>
+                </label>
+                <label>Perfil:
+                    <select id="def_profile"></select>
+                </label>
+            </div>
+            <table>
+                <tr>
+                    <th>Toughness</th>
+                    <th>Save</th>
+                    <th>Invuln</th>
+                    <th>Wounds</th>
+                </tr>
+                <tr>
+                    <td><input type="text" class="stat" id="t"></td>
+                    <td><input type="text" class="stat" id="save"></td>
+                    <td><input type="text" class="stat" id="invulnerable"></td>
+                    <td><input type="text" class="stat" id="wounds"></td>
+                </tr>
+            </table>
+            <div class="defender">
+                <div class="modifiers">
+                    <p><label>Save Modifier: <input type="text" id="save_mod"></label>
+                    <span class="description">Ex: 1, -2</span>
+                    </p>
+                    <p>
+                    Reroll: <select id="save_reroll">
+                        <option value="">No save rolls</option>
+                        <option value="1">Any save rolls of 1</option>
+                        <option value="fail">Any failed save rolls</option>
+                        <option value="inv_1">Invulnerable save rolls of 1</option>
+                        <option value="inv_fail">Failed invulnerable save rolls</option>
+                    </select>
+                    </p>
+                    <p><label>Feel No Pain: <input type="text" id="fnp"></label>
+                    <span class="description">Ex: 4, 6</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <button onclick="roll_40k()">Roll</button>
+        </div>
+
+        <div class="output">
+            <div class="chart">
+                <canvas id="attack_chart" width="400" height="200"></canvas>
+                <p id="attack_text"></p>
+            </div>
+            <div class="chart">
+                <canvas id="hit_chart" width="400" height="200"></canvas>
+                <p id="hit_text"></p>
+            </div>
+            <div class="chart">
+                <canvas id="wound_chart" width="400" height="200"></canvas>
+                <p id="wound_text"></p>
+            </div>
+            <div class="chart">
+                <canvas id="unsaved_chart" width="400" height="200"></canvas>
+                <p id="unsaved_text"></p>
+            </div>
+            <div class="chart">
+                <canvas id="damage_chart" width="400" height="200"></canvas>
+                <p id="damage_text"></p>
+            </div>
+            <div class="chart">
+                <canvas id="killed_chart" width="400" height="200"></canvas>
+                <p id="killed_text"></p>
+            </div>
+        </div>
+
+        <p class="endnote">
+            Cálculo basado en <a href="https://github.com/toadchild/40kdice">40kdice</a> de Jonathan Polley (licencia MIT).
+            Gráficas con <a href="https://www.chartjs.org">Chart.js</a>.
+            Datos de facciones de la comunidad IRONBUILT, convertidos por <a href="https://github.com/ipei40k/warorgan-ironbuilt">warorgan-ironbuilt</a>.
+            Herramienta no oficial, sin relación con Games Workshop.
+        </p>
+    </body>
+</html>
